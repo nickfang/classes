@@ -1,0 +1,8 @@
+spec:
+   containers:
+      - name: app
+        image: your-service:latest # callse localhost:8181
+      - name: opa
+        image: openpolicyagent/poa:latest
+        args: ["run", "--server", "--addr=localhost:8181", "/pllicy/authz.rego"]
+

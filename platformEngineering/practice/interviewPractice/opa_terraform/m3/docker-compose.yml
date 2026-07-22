@@ -1,0 +1,12 @@
+# file: docker-compose.yml (run: docker compose up)
+services:
+   opa:
+      image: openpolicyagent/opa:latest
+      command: ["run","--server","--addr=localhost:8181","/policy/authz.rego","/policy/data.json"]
+      volumes:
+         - ./authz.rego:/policy/authz.rego:ro
+         - ./data.json:/policy/data.json:ro
+   app:
+      build: .
+      network_mode: "service:opa" # share OPA's netns -> app reaches it at localhost:881
+      depends_on: [opa]

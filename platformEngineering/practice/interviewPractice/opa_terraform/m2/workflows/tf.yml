@@ -1,0 +1,4 @@
+- run: terraform plan -out=tfplan.binary
+- run: terraform show -json tfplan.binary > tfplan.json
+- run: conftest test tfplan.json --policy policy/ # fails the job on any deny
+- run: terraform apply tfplan.binary # only reached if the gate passed
