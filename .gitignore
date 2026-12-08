@@ -11,3 +11,11 @@ package-lock.json
 # IntelliJ
 *.iml
 /.idea
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Go build output
+platformEngineering/practice/interviewPractice/opa_terraform/m3/service
